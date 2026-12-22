@@ -18,7 +18,7 @@ Positions Muhammad Asaad across:
 - **Filterable Featured Projects Gallery** — Category filter tabs, animated cards, clearly labeled conceptual visual previews (distinguished from real app screenshots), accessible quick-view modal, and dedicated static pages at `/projects/[slug]/` for all five projects.
 - **Business Ventures** — Distinct identities for Assertsoft (with verified Tailoring ERP link `https://tailoring.assersoft.com`, framed as business development & marketing) and Devaosis (CEO & Founder).
 - **Interactive Technical Ecosystem** — All seven CV skill categories with interactive filtering and zero fabricated proficiency percentages or years of experience.
-- **Web3Forms Contact Form** — Client-side validation, email validation, character limits, honeypot spam protection, duplicate submission prevention, loading/success/error states, and clear setup notice when `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` is not yet configured.
+- **Web3Forms Contact Form** — Client-side validation, email validation, character limits, honeypot spam protection, duplicate submission prevention, loading/success/error states, and clear setup notice when `NEXT_WEB3FORMS_ACCESS_KEY` is not yet configured.
 - **SEO & Social Metadata** — Title templates, meta description, Open Graph metadata, Twitter Card metadata, static generated OG image (`opengraph-image.tsx`), SVG favicon, `sitemap.ts`, and `robots.ts`.
 - **Static Security Hardening** — `public/_headers` for Cloudflare Pages (`Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy`).
 
@@ -83,7 +83,7 @@ Portfolio/
    cp .env.example .env.local
    ```
    Fill in:
-   - `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` — Public access key from [Web3Forms](https://web3forms.com).
+   - `NEXT_WEB3FORMS_ACCESS_KEY` — Public access key from [Web3Forms](https://web3forms.com).
    - `NEXT_PUBLIC_SITE_URL` — Your production URL (e.g., `https://your-project.pages.dev`, no trailing slash).
 
 3. **Run development server:**

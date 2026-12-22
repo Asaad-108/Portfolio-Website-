@@ -16,11 +16,11 @@ The contact form submits directly to `https://api.web3forms.com/submit` using a 
    ```
    Edit `.env.local`:
    ```env
-   NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY=your-real-web3forms-key-here
+   NEXT_WEB3FORMS_ACCESS_KEY=your-real-web3forms-key-here
    ```
    Restart `npm run dev` (Next.js reads env vars at startup/build time).
 4. **For production (Vercel):**
-   Add `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` under **Project Settings → Environment Variables** (enable for *Production*, and *Preview* if desired), then **redeploy** so the static bundle embeds it.
+   Add `NEXT_WEB3FORMS_ACCESS_KEY` under **Project Settings → Environment Variables** (enable for *Production*, and *Preview* if desired), then **redeploy** so the static bundle embeds it.
 5. **Recommended Web3Forms anti-spam hardening:** Inside your Web3Forms dashboard, restrict allowed domains to your live Vercel domain (e.g., `your-project.vercel.app` and any custom domain) and enable hCaptcha/reCAPTCHA if needed.
 
 ---
@@ -36,7 +36,7 @@ The contact form submits directly to `https://api.web3forms.com/submit` using a 
    - **Build Command:** `next build`
    - **Output Directory:** `out`
 4. Under **Environment Variables**, add:
-   - `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` = `<your-web3forms-public-key>`
+   - `NEXT_WEB3FORMS_ACCESS_KEY` = `<your-web3forms-public-key>`
    - *(Optional)* `NEXT_PUBLIC_SITE_URL` = `https://<your-domain>` — **If omitted, Vercel's built-in `VERCEL_PROJECT_PRODUCTION_URL` is automatically used** for `sitemap.xml`, `robots.txt`, canonical URLs, and Open Graph image URLs.
 5. Click **Deploy**.
 
@@ -72,7 +72,7 @@ The contact form submits directly to `https://api.web3forms.com/submit` using a 
 
 - **Build command:** `npx next build`
 - **Build output directory:** `out`
-- **Environment variables:** `NODE_VERSION=22`, `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`, `NEXT_PUBLIC_SITE_URL`
+- **Environment variables:** `NODE_VERSION=22`, `NEXT_WEB3FORMS_ACCESS_KEY`, `NEXT_PUBLIC_SITE_URL`
 
 ---
 
