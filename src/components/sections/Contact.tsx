@@ -127,7 +127,7 @@ function validateForm(values: FormValues): FieldErrors {
 
 export function Contact() {
   const accessKey = useMemo(
-    () => process.env.NEXT_WEB3FORMS_ACCESS_KEY?.trim() ?? "",
+    () => process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() ?? "",
     [],
   );
   const isConfigured = isValidAccessKeyFormat(accessKey);
