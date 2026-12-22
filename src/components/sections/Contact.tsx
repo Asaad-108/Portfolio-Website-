@@ -31,7 +31,8 @@ const MESSAGE_MAX = 2000;
 const MAX_UPSTREAM_ERROR_LEN = 220;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const CONTROL_CHARS_INLINE = /[\u0000-\u001F\u007F]+/g;
-const CONTROL_CHARS_MULTILINE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]+/g;
+const CONTROL_CHARS_MULTILINE =
+  /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]+/g;
 
 function sanitizeSingleLine(value: string): string {
   return value.replace(CONTROL_CHARS_INLINE, " ").trim();
@@ -126,8 +127,8 @@ function validateForm(values: FormValues): FieldErrors {
 
 export function Contact() {
   const accessKey = useMemo(
-    () => process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() ?? "",
-    []
+    () => process.env.NEXT_WEB3FORMS_ACCESS_KEY?.trim() ?? "",
+    [],
   );
   const isConfigured = isValidAccessKeyFormat(accessKey);
 
@@ -141,7 +142,7 @@ export function Contact() {
 
   const handleFieldChange = (
     field: Exclude<keyof FormValues, "botcheck">,
-    value: string
+    value: string,
   ) => {
     setValues((prev) => ({ ...prev, [field]: value }));
     if (errors[field]) {
@@ -167,7 +168,7 @@ export function Contact() {
     const lastSent = getStoredLastSent();
     if (lastSent > 0 && now - lastSent < SUCCESS_COOLDOWN_MS) {
       const remaining = Math.ceil(
-        (SUCCESS_COOLDOWN_MS - (now - lastSent)) / 1000
+        (SUCCESS_COOLDOWN_MS - (now - lastSent)) / 1000,
       );
       setSubmitState({
         status: "error",
@@ -216,7 +217,7 @@ export function Contact() {
     const controller = new AbortController();
     const timeoutId = window.setTimeout(
       () => controller.abort(),
-      REQUEST_TIMEOUT_MS
+      REQUEST_TIMEOUT_MS,
     );
 
     try {
@@ -266,7 +267,8 @@ export function Contact() {
         });
       }
     } catch (err) {
-      const isTimeout = err instanceof DOMException && err.name === "AbortError";
+      const isTimeout =
+        err instanceof DOMException && err.name === "AbortError";
       setSubmitState({
         status: "error",
         message: isTimeout
@@ -403,7 +405,7 @@ export function Contact() {
                       <p className="mt-1 text-text-muted">
                         Direct form delivery requires a valid{" "}
                         <code className="rounded bg-bg-primary px-1.5 py-0.5 font-mono text-[11px] text-text-primary">
-                          NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY
+                          NEXT_WEB3FORMS_ACCESS_KEY
                         </code>{" "}
                         environment variable (in{" "}
                         <code className="rounded bg-bg-primary px-1.5 py-0.5 font-mono text-[11px] text-text-primary">
@@ -473,7 +475,7 @@ export function Contact() {
                           "w-full rounded-lg border bg-bg-primary px-4 py-3 text-sm text-text-primary placeholder:text-text-muted/70 transition-colors focus:border-accent-blue focus:outline-none",
                           errors.name
                             ? "border-red-500"
-                            : "border-border-subtle hover:border-border-strong"
+                            : "border-border-subtle hover:border-border-strong",
                         )}
                       />
                       {errors.name ? (
@@ -515,7 +517,7 @@ export function Contact() {
                           "w-full rounded-lg border bg-bg-primary px-4 py-3 text-sm text-text-primary placeholder:text-text-muted/70 transition-colors focus:border-accent-blue focus:outline-none",
                           errors.email
                             ? "border-red-500"
-                            : "border-border-subtle hover:border-border-strong"
+                            : "border-border-subtle hover:border-border-strong",
                         )}
                       />
                       {errors.email ? (
@@ -545,7 +547,7 @@ export function Contact() {
                       onChange={(e) =>
                         handleFieldChange(
                           "inquiryType",
-                          e.target.value as InquiryType
+                          e.target.value as InquiryType,
                         )
                       }
                       aria-invalid={Boolean(errors.inquiryType)}
@@ -553,7 +555,7 @@ export function Contact() {
                         "w-full rounded-lg border bg-bg-primary px-4 py-3 text-sm text-text-primary transition-colors focus:border-accent-blue focus:outline-none",
                         errors.inquiryType
                           ? "border-red-500"
-                          : "border-border-subtle hover:border-border-strong"
+                          : "border-border-subtle hover:border-border-strong",
                       )}
                     >
                       {siteConfig.inquiryTypes.map((type) => (
@@ -596,7 +598,7 @@ export function Contact() {
                         "w-full resize-y rounded-lg border bg-bg-primary px-4 py-3 text-sm leading-relaxed text-text-primary placeholder:text-text-muted/70 transition-colors focus:border-accent-blue focus:outline-none",
                         errors.message
                           ? "border-red-500"
-                          : "border-border-subtle hover:border-border-strong"
+                          : "border-border-subtle hover:border-border-strong",
                       )}
                     />
                     {errors.message ? (
