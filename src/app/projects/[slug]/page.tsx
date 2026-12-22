@@ -2,12 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowLeft,
-  ArrowRight,
-  CheckCircle2,
-  Globe,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Globe } from "lucide-react";
 import { getProjectBySlug, projectsData } from "@/data/projects";
 import { ProjectPreview } from "@/components/projects/ProjectPreview";
 import { SafeLink } from "@/components/ui/SafeLink";
@@ -50,7 +45,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${project.title} — Muhammad Asaad`,
+      title: `${project.title} — Muhammad Asaad Portfolio`,
       description: project.shortDescription,
     },
   };
